@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeWithVivek 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 70px 60px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
+            animation: slideIn 1s ease;
+            border: 3px solid rgba(255, 182, 193, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scale(0.5) translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .character-scene {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            height: 120px;
+        }
+
+        .man {
+            display: inline-block;
+            animation: bounce 1s infinite;
+            transition: all 0.5s ease;
+            transform: scaleX(-1);
+        }
+
+        .woman {
+            display: inline-block;
+            animation: gentle-bounce 2s infinite;
+        }
+
+        .man-with-flower {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes crying {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            25% { transform: translateY(-5px) rotate(2deg); }
+            50% { transform: translateY(0) rotate(-2deg); }
+            75% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        .crying-man {
+            animation: crying 0.6s infinite !important;
+        }
+
+        .flower {
+            display: inline-block;
+            font-size: 40px;
+            opacity: 1;
+            transform: scale(1) scaleX(-1);
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #e73c7e;
+            margin: 20px 0;
+            font-size: 42px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        p {
+            color: #333;
+            font-size: 24px;
+            margin: 25px 0;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 18px 50px;
+            font-size: 22px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.5);
+        }
+
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+            animation: zoomIn 1s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .celebration-scene {
+            font-size: 120px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0px;
+            animation: proposalScene 2s ease-in-out;
+        }
+
+        @keyframes proposalScene {
+            0% { 
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% { 
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .hug-animation {
+            animation: hug 1.5s ease-in-out;
+        }
+
+        @keyframes hug {
+            0% {
+                gap: 60px;
+            }
+            100% {
+                gap: 0px;
+            }
+        }
+
+        .celebration-content h1 {
+            font-size: 70px;
+            color: #FFD700;
+            margin: 20px 0;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes gentle-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: gold;
+            border-radius: 50%;
+            animation: sparkle 1s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        /* New styles for realistic hugging animation */
+        .hug-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+        
+        .hug-emoji {
+            font-size: 120px;
+            position: absolute;
+            transition: all 0.5s ease;
+        }
+        
+        .hug-boy {
+            left: 0;
+            transform: scaleX(-1);
+        }
+        
+        .hug-girl {
+            right: 0;
+        }
+        
+        .hugging {
+            animation: hugging 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes hugging {
+            0% {
+                transform: translateX(0) scaleX(-1);
+            }
+            50% {
+                transform: translateX(10px) scaleX(-1);
+            }
+            100% {
+                transform: translateX(0) scaleX(-1);
+            }
+        }
+        
+        .hugging-girl {
+            animation: hugging-girl 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes hugging-girl {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(-10px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+        
+        .hug-together {
+            animation: hug-together 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes hug-together {
+            0% {
+                transform: scale(1) rotate(-2deg);
+            }
+            50% {
+                transform: scale(1.05) rotate(2deg);
+            }
+            100% {
+                transform: scale(1) rotate(-2deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+
+    <div class="container" id="container">
+        <div class="character-scene">
+            <div class="man-with-flower">
+                <span class="man" id="man">🧍‍♂️</span>
+                <span class="flower" id="flower">💐</span>
+            </div>
+            <span class="woman">🧍‍♀️</span>
+        </div>
+        <h1 id="question">Will You Be My Girlfriend?</h1>
+        <p id="message">I really love you! You mean everything to me! 🌹</p>
+        
+        <div class="buttons">
+            <button class="yes-btn" onclick="sayYes()">Yes! 😍</button>
+            <button class="no-btn" id="noBtn" onclick="sayNo()">No 😔</button>
+        </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <div class="hug-container">
+                <span class="hug-emoji hug-boy hugging">👨</span>
+                <span class="hug-emoji hug-girl hugging-girl">👩</span>
+            </div>
+            <h1>YESSS! 🎉</h1>
+            <p style="font-size: 36px; margin-top: 20px;">You Made Me The Happiest Person! 💕</p>
+            <p style="font-size: 28px; margin-top: 20px;">I Love You So Much! 😘❤️✨</p>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const messages = [
+            "Please don't say no! Pretty please? 🥺",
+            "Come on! Give me a chance! 💔",
+            "I'm begging you! Just say yes! 😢",
+            "My heart is breaking! Please reconsider! 🙏",
+            "One last time... Will you be mine? 😭💔"
+        ];
+
+        const manEmojis = ["🙍‍♂️", "😢", "😭", "🤦‍♂️", "💔"];
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 300);
+
+        function sayNo() {
+            noCount++;
+            const noBtn = document.getElementById('noBtn');
+            const man = document.getElementById('man');
+            const question = document.getElementById('question');
+            const message = document.getElementById('message');
+            const container = document.getElementById('container');
+
+            if (noCount <= 5) {
+                message.textContent = messages[noCount - 1];
+                
+                // Change man emoji to show sadness
+                if (noCount <= 4) {
+                    man.textContent = manEmojis[noCount - 1];
+                    man.classList.add('crying-man');
+                    man.style.transform = 'scaleX(-1)';
+                } else {
+                    man.textContent = "😭";
+                    man.style.transform = 'scaleX(-1)';
+                }
+                
+                // Gentle shake effect
+                container.style.animation = 'gentle-shake 0.4s';
+                setTimeout(() => {
+                    container.style.animation = 'slideIn 1s ease';
+                }, 400);
+            }
+
+            if (noCount > 5) {
+                noBtn.style.display = 'none';
+                message.textContent = "Okay... now you can only say YES! 🥰💕";
+                man.textContent = "🧍‍♂️";
+                man.style.transform = 'scaleX(-1)';
+                man.classList.remove('crying-man');
+                question.textContent = "So... Will You Be Mine? 💝";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('celebration').style.display = 'flex';
+            createConfetti();
+            createSparkles();
+            
+            // Create realistic hugging animation
+            setTimeout(() => {
+                const boy = document.querySelector('.hug-boy');
+                const girl = document.querySelector('.hug-girl');
+                
+                // Move them closer together
+                boy.style.left = '40px';
+                girl.style.right = '40px';
+                
+                // Change to hugging emoji
+                setTimeout(() => {
+                    boy.textContent = '🤗';
+                    girl.textContent = '🤗';
+                    
+                    // Add hugging animation
+                    boy.classList.remove('hugging');
+                    girl.classList.remove('hugging-girl');
+                    boy.classList.add('hug-together');
+                    girl.classList.add('hug-together');
+                }, 500);
+            }, 1000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ff1493', '#ffd700', '#ff6347', '#00ff00', '#00bfff'];
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.width = Math.random() * 10 + 5 + 'px';
+                    confetti.style.height = confetti.style.width;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    document.getElementById('celebration').appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
